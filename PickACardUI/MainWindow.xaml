@@ -5,8 +5,27 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:PickACardUI"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="Card Picker" Height="300" Width="800">
     <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
 
+        <StackPanel Grid.Row="0" Grid.Column="0" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="20">
+            <Label Content="How many cards should I pick?" FontSize="20"/>
+            <Slider x:Name="numberOfCards" Minimum="1" Maximum="15" Foreground="Black" 
+                    AutoToolTipPlacement="TopLeft" TickPlacement="BottomRight" IsSnapToTickEnabled="True"/>
+        </StackPanel>
+
+        <Button Grid.Row="1" Grid.Column="0" HorizontalAlignment="Center" VerticalAlignment="Center" Content="Pick some cards" Click="Button_Click"/>
+
+        <ListBox x:Name="listOfCards" Grid.Column="1" Grid.RowSpan="2" FontSize="20" Margin="20">
+
+        </ListBox>
     </Grid>
 </Window>

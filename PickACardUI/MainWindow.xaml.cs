@@ -20,5 +20,16 @@ namespace PickACardUI
         {
             InitializeComponent();
         }
+
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+            int numberOfCardsChosen = Convert.ToInt32(numberOfCards.Value);
+            string[] cards = CardPicker.PickSomeCards(numberOfCardsChosen);
+
+            foreach (string card in cards)
+            {
+                listOfCards.Items.Add(card);
+            }
+        }
     }
 }
